@@ -29,3 +29,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+/.deps/
+/reports/rev1/data/
+/reports/fast/model
+/staging/

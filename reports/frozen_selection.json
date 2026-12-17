@@ -1,0 +1,44 @@
+[
+  {
+    "name": "matched_domainCompact",
+    "metric": 0.38784946936321457,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/matched_domainCompact/model"
+  },
+  {
+    "name": "domainCompact",
+    "metric": 0.3782747412941588,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/domainCompact/model"
+  },
+  {
+    "name": "scale_longCompactHigh",
+    "metric": 0.37661777460903645,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/scale_longCompactHigh/model"
+  },
+  {
+    "name": "continueCompact",
+    "metric": 0.3739264299097665,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/continueCompact/model"
+  },
+  {
+    "name": "focus_domainCompact",
+    "metric": 0.36896455947783213,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/focus_domainCompact/model"
+  },
+  {
+    "name": "focus_domainFull",
+    "metric": 0.34342850901541633,
+    "task": "B2",
+    "split": "dev_cases",
+    "checkpoint": "runs/focus_domainFull/model"
+  }
+]

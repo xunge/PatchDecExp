@@ -1,0 +1,205 @@
+[
+  {
+    "name": "longCompactHigh",
+    "metric": 0.36074387542350794,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/longCompactHigh/model"
+  },
+  {
+    "name": "longCompact",
+    "metric": 0.3230179078697341,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/longCompact/model"
+  },
+  {
+    "name": "stageLong",
+    "metric": 0.2717006083437335,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/stageLong/model"
+  },
+  {
+    "name": "quota20",
+    "metric": 0.27089558739906744,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/quota20/model"
+  },
+  {
+    "name": "reverse",
+    "metric": 0.27012433540504793,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/reverse/model"
+  },
+  {
+    "name": "clean_B3full",
+    "metric": 0.2528444789112741,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/clean_B3full/model"
+  },
+  {
+    "name": "longWindow",
+    "metric": 0.24462990524716188,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/longWindow/model"
+  },
+  {
+    "name": "null10",
+    "metric": 0.2412484745167856,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/null10/model"
+  },
+  {
+    "name": "quota30",
+    "metric": 0.23994378723047233,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/quota30/model"
+  },
+  {
+    "name": "quota10",
+    "metric": 0.2321545993831537,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/quota10/model"
+  },
+  {
+    "name": "quota0",
+    "metric": 0.2297328763983816,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/quota0/model"
+  },
+  {
+    "name": "null0",
+    "metric": 0.22034507972850262,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/null0/model"
+  },
+  {
+    "name": "high",
+    "metric": 0.22028322988422705,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/high/model"
+  },
+  {
+    "name": "sameOnly",
+    "metric": 0.20177840786459145,
+    "task": "B3",
+    "split": "screen",
+    "checkpoint": "runs/sameOnly/model"
+  },
+  {
+    "name": "longFullHigh",
+    "metric": 0.19712254069510501,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/longFullHigh/model"
+  },
+  {
+    "name": "longFull",
+    "metric": 0.19522252349489422,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/longFull/model"
+  },
+  {
+    "name": "weight8",
+    "metric": 0.18382715786087425,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/weight8/model"
+  },
+  {
+    "name": "beforeEdits",
+    "metric": 0.18115703523406804,
+    "task": "B4",
+    "split": "screen",
+    "checkpoint": "runs/beforeEdits/model"
+  },
+  {
+    "name": "clean_B1full",
+    "metric": 0.17779454187127114,
+    "task": "B1",
+    "split": "screen",
+    "checkpoint": "runs/clean_B1full/model"
+  },
+  {
+    "name": "weight4",
+    "metric": 0.13930013057361673,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/weight4/model"
+  },
+  {
+    "name": "weight2",
+    "metric": 0.1254880437023294,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/weight2/model"
+  },
+  {
+    "name": "stage2",
+    "metric": 0.12000000000000001,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/stage2/model"
+  },
+  {
+    "name": "clean_B5full",
+    "metric": 0.11555555555555556,
+    "task": "B5",
+    "split": "screen",
+    "checkpoint": "runs/clean_B5full/model"
+  },
+  {
+    "name": "clean_B2full",
+    "metric": 0.10555555555555556,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/clean_B2full/model"
+  },
+  {
+    "name": "lr50",
+    "metric": 0.095,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/lr50/model"
+  },
+  {
+    "name": "mixture",
+    "metric": 0.09167998189549914,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/mixture/model"
+  },
+  {
+    "name": "lr10",
+    "metric": 0.09111111111111111,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/lr10/model"
+  },
+  {
+    "name": "clean_B2r64",
+    "metric": 0.09,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/clean_B2r64/model"
+  },
+  {
+    "name": "clean_B2r16",
+    "metric": 0.08277777777777778,
+    "task": "B2",
+    "split": "screen",
+    "checkpoint": "runs/clean_B2r16/model"
+  }
+]

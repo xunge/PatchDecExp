@@ -1,0 +1,116 @@
+{
+  "train": [
+    27,
+    51,
+    [
+      "brotli",
+      "civetweb",
+      "dosfstools",
+      "e2fsprogs",
+      "fio",
+      "freetype",
+      "jq",
+      "libaec",
+      "libfyaml",
+      "libgd",
+      "libgpg-error",
+      "libsamplerate",
+      "libucl",
+      "libvpx",
+      "libzip",
+      "lighttpd",
+      "miniz",
+      "mongoose",
+      "mosquitto",
+      "nghttp2",
+      "nginx",
+      "openjpeg",
+      "openvpn",
+      "rsync",
+      "tcpdump",
+      "zstd"
+    ]
+  ],
+  "dwarf": {
+    "O0": {
+      "sides": 3136,
+      "mapped": 120790,
+      "positive": 17928,
+      "no_positive": 526
+    },
+    "O1": {
+      "sides": 3136,
+      "mapped": 75580,
+      "positive": 11365,
+      "no_positive": 809
+    },
+    "O2": {
+      "sides": 3136,
+      "mapped": 76051,
+      "positive": 11907,
+      "no_positive": 823
+    },
+    "O3": {
+      "sides": 3136,
+      "mapped": 77933,
+      "positive": 12017,
+      "no_positive": 823
+    }
+  },
+  "validation": [
+    2,
+    1,
+    []
+  ],
+  "train_overlap_validation": [],
+  "test": [
+    3,
+    3,
+    []
+  ],
+  "train_overlap_test": [],
+  "45_55": {
+    "sample_id": 0,
+    "patch_id": 0,
+    "project": 0,
+    "assembly_pair_sha256": 2
+  },
+  "14_55": {
+    "sample_id": 0,
+    "patch_id": 0,
+    "project": 0,
+    "assembly_pair_sha256": 2
+  },
+  "14_45": {
+    "sample_id": 10709,
+    "patch_id": 4092,
+    "project": 32,
+    "assembly_pair_sha256": 7577
+  },
+  "gate": {
+    "before": [
+      0.5934111475944519,
+      0.8431511322657267,
+      0.9179247617721558
+    ],
+    "after": [
+      0.5967922806739807,
+      0.8447915514310201,
+      0.9100646376609802
+    ],
+    "forward": [
+      0.4823334217071533,
+      0.878756494106104,
+      0.9866026639938354
+    ],
+    "reverse": [
+      0.46825921535491943,
+      0.7470149124662081,
+      0.9242063760757446
+    ]
+  },
+  "predictions": {
+    "valid": 411,
+    "truncated": 45
+  }
+}

@@ -1,0 +1,160 @@
+"""Local two-lane scheduler. Development-only selection and frozen test dispatch."""
+import os,time,shutil,fcntl,sys,subprocess,traceback,threading,queue
+from concurrent.futures import ThreadPoolExecutor
+from config import config,store
+from ranking import *
+from worker import event
+NAMES=['B2full','B3full','B1full','B5full','B2r16','B2r64']
+START=int(Path('started').read_text())
+END=START+int(os.getenv('BUDGET_SECONDS','28800'))
+lock=threading.Lock()
+
+def decision(key,fn):
+    path=Path('reports')/(key+'.json')
+    if not path.exists():dump(path,fn())
+    return get(path)
+
+def available():
+    return END-time.time()
+
+def status():
+    subprocess.run([sys.executable,'report.py'],check=False)
+
+def launch(gpu,name,split):
+    out=Path('runs')/name
+    if (out/(split+'.metrics.json')).exists():return
+    if available()<60:
+        event(name,'deferred',reason='time budget',split=split)
+        return
+    if not (out/'train.json').exists() and shutil.disk_usage('.').free < (13<<30):
+        event(name,'deferred',reason='disk reserve',split=split)
+        return
+    env=dict(os.environ,CUDA_VISIBLE_DEVICES=str(gpu),FAST=os.environ.get('FAST','0'))
+    if get(out/'config.json')['base'].endswith('6.7b-base'):
+        env.update(GEN_BATCH='6',FAST='0')
+    with (out/'worker.log').open('a') as f:
+        for attempt in range(2):
+            code=subprocess.call([sys.executable,'-u','worker.py',name,split],env=env,stdout=f,stderr=subprocess.STDOUT)
+            if code==0:break
+            if not (out/'train.json').exists():break
+            env.update(FAST='0',GEN_BATCH='12')
+    with lock:status()
+
+def phase(tag,configs=None,tasks=None):
+    if configs:
+        for c in configs:
+            if not (Path('runs')/c['name']/'config.json').exists():store(c)
+        tasks=[(c['name'],'screen') for c in configs]
+    if not tasks:return
+    state=get('experiment_queue.yaml',{})
+    state[tag]=tasks
+    dump('experiment_queue.yaml',state)
+    q=queue.Queue()
+    for task in tasks:q.put(task)
+    def lane(gpu):
+        while True:
+            try:name,split=q.get_nowait()
+            except queue.Empty:return
+            try:launch(gpu,name,split)
+            except Exception as e:
+                event(name,'failed',split=split,error=str(e))
+                traceback.print_exc()
+    print(time.ctime(),tag,tasks,flush=True)
+    with ThreadPoolExecutor(2) as pool:list(pool.map(lane,[0,1]))
+    status()
+
+def screening():
+    # B2 and B3 controls matched to their original 1.8M-token baselines.
+    def trial(n,t='B2',**kw):return config(n,task=t,tokens=1800000,**kw)
+    wave=[trial('weight'+str(i),weight=i) for i in [2,4,8]]
+    wave+=[trial('null'+str(n),'B3',null=n/100) for n in [0,10,30]]
+    wave+=[trial('sameOnly','B3',null=0,cross=0),trial('reverse','B3',reverse=.3),
+           trial('high','B3',high=.8),trial('lr10',lr=1e-5),trial('lr50',lr=5e-5)]
+    if (Path('runs/B1full/model/model.safetensors')).exists():
+        wave.append(trial('stage2',init='runs/B1full/model'))
+    phase('ablation',wave)
+    # Choose one full-output and one compact family by the same validation utility.
+    pool=[c['name'] for c in wave]+NAMES
+    shortlist=decision('shortlist',lambda:ranked(names=pool))
+    def top(compact):
+        return next((r['name'] for r in shortlist if (r['task']=='B3')==compact and r['task']!='B1'),None)
+    def scale(name,parent,**changes):
+        cfg=get('runs/'+parent+'/config.json')
+        return dict(cfg,name=name,tokens=9500000,passes=2)|changes
+    f,b=top(False),top(True)
+    second=[]
+    if f:
+        second.extend([scale('longFull',f),scale('longFullHigh',f,high=.7,reverse=.2)])
+    if b:
+        second.extend([scale('longCompact',b),scale('longCompactHigh',b,high=.7,reverse=.2)])
+    if available()>13500:
+        second.extend([config('longWindow','B2',tokens=7500000,context=8192,weight=4,gc=True,micro=8200),
+                       config('stageLong','B2',tokens=9500000,weight=4,init='runs/B1full/model') if Path('runs/B1full/train.json').exists() else config('stageLong','B2',tokens=9500000,weight=4)])
+    phase('long',second)
+    names=pool+[c['name'] for c in second]
+    if available()>13000:
+        front=decision('after_long',lambda:ranked(names=names))
+        longer=[]
+        for r in front:
+            if r['task']=='B1' or any((c['task']=='B3')==(r['task']=='B3') for c in longer):continue
+            c=scale('scale_'+r['name'],r['name'],passes=4,tokens=27500000)
+            longer.append(c)
+            if len(longer)==2:break
+        phase('scale',longer)
+        names.extend(c['name'] for c in longer)
+    # Capacity check only when earlier experiments failed to recover many exact patches.
+    if available()>13500 and Path(BASE.replace('1.3b','6.7b')).is_dir():
+        frontier=decision('capacity',lambda:ranked(names=names))
+        if frontier and get('runs/'+frontier[0]['name']+'/screen.metrics.json')['strict']['positive']['patch_em']<.2:
+            big=[config('capacity_'+task,task,rank=16,base=BASE.replace('1.3b','6.7b'),
+                        micro=3400,gc=True,tokens=1800000,weight=1) for task in ['B2','B3']]
+            phase('capacity',big)
+            names.extend(c['name'] for c in big)
+    return names
+
+def main():
+    # During the first session the six baseline jobs were already started.
+    while True:
+        live=subprocess.run(['tmux','list-windows','-t','patchdec-v2','-F','#{window_name}'],capture_output=True,text=True).stdout.split()
+        if not any(x in live for x in ['base0','base1']):break
+        status()
+        time.sleep(45)
+    if min(get('runs/'+n+'/mini.metrics.json',{}).get('strict',{}).get('all',{}).get('line_f1',0) for n in ('fit0','fit16','fit64'))<.90:
+        raise RuntimeError('overfit gate failed')
+    phase('baseline',tasks=[(n,'screen') for n in NAMES])
+    names=screening()
+    def finalists():
+        leaders=ranked(names=names)
+        if not leaders:raise RuntimeError('no successful screening run')
+        chosen=[leaders[0]]
+        for r in leaders:
+            if (r['task']=='B3')!=(leaders[0]['task']=='B3'):
+                chosen.append(r)
+                break
+        for r in leaders:
+            if len(chosen)>= (4 if available()>16500 else 2):break
+            if r not in chosen:chosen.append(r)
+        return chosen
+    chosen=decision('finalists',finalists)
+    phase('development',tasks=[(r['name'],'dev_cases') for r in chosen])
+    final=decision('frozen_selection',lambda:ranked('dev_cases',[r['name'] for r in chosen]))
+    if not final:raise RuntimeError('No full development evaluation completed. Increase BUDGET_SECONDS to resume.')
+    best=final[0]['name']
+    complete=next((r['name'] for r in final if r['task']!='B3'),None)
+    tasks=[(best,k) for k in ('legacy24','test_cases','original_test','matrix','original_validation')]
+    if complete and complete!=best:tasks.extend((complete,k) for k in ('legacy24','test_cases'))
+    phase('heldout',tasks=tasks)
+    for n in {best,complete}-{None}:
+        folder=Path('runs')/n
+        for split in ('legacy24','test_cases','original_test'):
+            if (folder/(split+'.metrics.json')).exists() and get(folder/'config.json')['task']!='B3' and available()>180:
+                with (folder/'rich.log').open('a') as f:
+                    subprocess.call([sys.executable,'score.py',str(folder),split,'--rich'],stdout=f,stderr=subprocess.STDOUT)
+    unfinished=[(n,s) for n,s in tasks if not Path('runs',n,s+'.metrics.json').exists()]
+    dump('reports/done.json',dict(time=time.time(),unfinished=unfinished,best=best))
+    status()
+
+if __name__=='__main__':
+    with open('reports/scheduler.lock','w') as file:
+        fcntl.flock(file,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        main()

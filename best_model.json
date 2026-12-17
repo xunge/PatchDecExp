@@ -1,0 +1,17 @@
+{
+  "selection": "已按完整开发集冻结",
+  "primary": {
+    "name": "matched_domainCompact",
+    "metric": 0.38784946936321457,
+    "task": "B3",
+    "split": "dev_cases",
+    "checkpoint": "runs/matched_domainCompact/model"
+  },
+  "full": {
+    "name": "focus_domainFull",
+    "metric": 0.34342850901541633,
+    "task": "B2",
+    "split": "dev_cases",
+    "checkpoint": "runs/focus_domainFull/model"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "validation": {
+    "total": 166,
+    "patches": 58
+  },
+  "test": {
+    "total": 915,
+    "patches": 421
+  },
+  "hard_dev": 351,
+  "matrix": {
+    "total": 2449,
+    "patches": 154
+  },
+  "full_by_opt": {
+    "O0O0": 154,
+    "O0O1": 153,
+    "O0O2": 153,
+    "O0O3": 153,
+    "O1O0": 153,
+    "O1O1": 153,
+    "O1O2": 153,
+    "O1O3": 153,
+    "O2O0": 153,
+    "O2O1": 153,
+    "O2O2": 153,
+    "O2O3": 153,
+    "O3O0": 153,
+    "O3O1": 153,
+    "O3O2": 153,
+    "O3O3": 153
+  },
+  "screen": {
+    "patches": 68,
+    "total": 72,
+    "kind": {
+      "f": 48,
+      "b": 16,
+      "a": 8
+    },
+    "targets_over_384": 36
+  },
+  "dev_cases": {
+    "patches": 446,
+    "total": 871,
+    "kind": {
+      "f": 688,
+      "b": 99,
+      "a": 84
+    },
+    "targets_over_384": 430
+  },
+  "test_cases": {
+    "patches": 417,
+    "total": 712,
+    "kind": {
+      "f": 586,
+      "b": 58,
+      "a": 68
+    },
+    "targets_over_384": 354
+  },
+  "mini": {
+    "patches": 16,
+    "total": 32,
+    "kind": {
+      "f": 16,
+      "a": 8,
+      "b": 8
+    },
+    "targets_over_384": 0
+  },
+  "legacy24": {
+    "patches": 24,
+    "total": 456,
+    "kind": {
+      "f": 384,
+      "r": 24,
+      "a": 24,
+      "b": 24
+    },
+    "targets_over_384": 0
+  },
+  "hard_test": {
+    "patches": 255,
+    "total": 300,
+    "kind": {
+      "f": 300
+    },
+    "targets_over_384": 152
+  }
+}

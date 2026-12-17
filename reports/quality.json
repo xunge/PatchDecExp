@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "same": 26079,
+    "v14": 27376,
+    "diff_mismatch": 0,
+    "v1_over_budget_gold": 0,
+    "v1_early_empty": 0,
+    "v1_no_eos": 45
+  },
+  "opt": {
+    "O0": {
+      "rows": 8872,
+      "tokens": 3408421,
+      "cross_newline": 0,
+      "changed": 37354
+    },
+    "O1": {
+      "rows": 5038,
+      "tokens": 1968738,
+      "cross_newline": 0,
+      "changed": 22214
+    },
+    "O2": {
+      "rows": 4990,
+      "tokens": 1949242,
+      "cross_newline": 0,
+      "changed": 22014
+    },
+    "O3": {
+      "rows": 4969,
+      "tokens": 1944019,
+      "cross_newline": 0,
+      "changed": 21954
+    }
+  }
+}

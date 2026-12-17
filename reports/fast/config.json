@@ -1,0 +1,19 @@
+{
+  "name": "B2full",
+  "base": "/home/jiang/share/model/deepseek-coder-1.3b-base",
+  "task": "B2",
+  "rank": 0,
+  "lr": 2e-05,
+  "mini": false,
+  "tokens": 1800000,
+  "steps": 100000,
+  "batch": 6,
+  "seed": 128,
+  "weight": 1,
+  "micro": 6500,
+  "context": 4096,
+  "null": 0.2,
+  "cross": 0.55,
+  "reverse": 0,
+  "high": 0
+}

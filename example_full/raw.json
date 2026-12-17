@@ -1,0 +1,8 @@
+{
+  "model": "runs/focus_domainFull",
+  "task": "B2",
+  "text": [
+    " void func0(type0 *arg0) {\n   if (arg0) {\n     if (arg0->field_0xc == 0)\n       func1(arg0->field_0x70);\n     arg0->field_0x70 = NULL;\n   }\n }"
+  ],
+  "complete": true
+}
